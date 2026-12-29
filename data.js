@@ -2,7 +2,7 @@
 // const portfolioData = {
 //   nom: "MANDA Mahatoky",
 //   titre: "Étudiant en Mathématiques, Informatique et Statistiques Appliquées",
-//   accroche: "J'aide les organisations à gagner du temps, à mieux communiquer en toute transparence et à prendre des décisions à fort impact",
+//   accroche: "J'aide les organisations, entreprises comme associations, à exploiter au mieux leurs données pour gagner du temps, communiquer en toute transparence et prendre des décisions à fort impact",
 //   ville: "Antananarivo, Madagascar",
 //   email: "mandamahatoky@gmail.com",
 //   linkedin: "https://www.linkedin.com/in/manda-mahatoky-48baa5327",
@@ -87,7 +87,7 @@
 const portfolioData = {
   nom: "MANDA Mahatoky",
   titre: "Étudiant en Mathématiques, Informatique et Statistiques Appliquées",
-  accroche: "J'aide les organisations à gagner du temps, à mieux communiquer en toute transparence et à prendre des décisions à fort impact.",
+  accroche: "J'aide les organisations, entreprises comme associations, à exploiter au mieux leurs données pour gagner du temps, communiquer en toute transparence et prendre des décisions à fort impact.",
   ville: "Antananarivo, Madagascar",
   email: "mandamahatoky@gmail.com",
   linkedin: "https://www.linkedin.com/in/manda-mahatoky-48baa5327",
