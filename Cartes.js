@@ -51,7 +51,9 @@
       bouton.className = "card-toggle";
       bouton.setAttribute("aria-expanded", "false");
       bouton.setAttribute("aria-controls", corps.id);
-      bouton.append(...titre.childNodes);
+      const texte = document.createElement("span");
+      texte.append(...titre.childNodes);
+      bouton.append(texte);
       titre.append(bouton);
       carte.classList.add("pliable");
 
