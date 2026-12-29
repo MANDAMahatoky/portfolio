@@ -1,4 +1,4 @@
-
+<!-- 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -128,4 +128,135 @@
   </script>
 </body>
 </html>
- 
+  -->
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — MANDA Mahatoky</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <img id="photo" src="" alt="Photo de profil" class="avatar" />
+    <div class="hero-text">
+      <h1 id="nom"></h1>
+      <p id="titre" class="subtitle"></p>
+      <p id="accroche" class="accroche"></p>
+      <div class="actions">
+        <a id="cv-btn" class="btn primary" href="#" download>Télécharger mon CV</a>
+        <a id="linkedin-btn" class="btn secondary" href="#" target="_blank" rel="noopener">Me contacter sur LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="apropos">
+      <h2>À propos</h2>
+      <p id="apropos-text"></p>
+    </section>
+
+    <section id="competences">
+      <h2>Compétences</h2>
+      <div id="competences-grid" class="grid"></div>
+    </section>
+
+    <section id="projets">
+      <h2>Projets</h2>
+      <div id="projets-grid" class="grid"></div>
+    </section>
+
+    <section id="experiences">
+      <h2>Expériences</h2>
+      <div id="experiences-list"></div>
+    </section>
+
+    <section id="formation">
+      <h2>Formation</h2>
+      <div id="formation-list"></div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email : <a id="email-link" href="#"></a></p>
+      <p>LinkedIn : <a id="linkedin-link" href="#" target="_blank" rel="noopener"></a></p>
+      <p>GitHub : <a id="github-link" href="#" target="_blank" rel="noopener"></a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> MANDA Mahatoky — Portfolio</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const d = portfolioData;
+
+    document.getElementById("nom").textContent = d.nom;
+    document.getElementById("titre").textContent = d.titre;
+    document.getElementById("accroche").textContent = d.accroche;
+    document.getElementById("photo").src = d.photo;
+    document.getElementById("cv-btn").href = d.cv;
+    document.getElementById("linkedin-btn").href = d.linkedin;
+    document.getElementById("apropos-text").textContent = d.aPropos;
+    document.getElementById("email-link").textContent = d.email;
+    document.getElementById("email-link").href = "mailto:" + d.email;
+    document.getElementById("linkedin-link").textContent = "Voir mon profil LinkedIn";
+    document.getElementById("linkedin-link").href = d.linkedin;
+    document.getElementById("github-link").textContent = "Voir mon GitHub";
+    document.getElementById("github-link").href = d.github;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const compGrid = document.getElementById("competences-grid");
+    Object.entries(d.competences).forEach(([cat, items]) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<h3>${cat}</h3><div class="badges">${items.map(i => `<span class="badge">${i}</span>`).join("")}</div>`;
+      compGrid.appendChild(card);
+    });
+
+    const projGrid = document.getElementById("projets-grid");
+    d.projets.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "card project";
+      card.innerHTML = `
+        <h3>${p.titre}</h3>
+        <p class="context">${p.contexte}</p>
+        <p>${p.description}</p>
+        <p class="result"><strong>Résultat :</strong> ${p.resultat}</p>
+        <div class="badges">${p.outils.map(o => `<span class="badge">${o}</span>`).join("")}</div>
+        ${p.lien ? `<a class="btn small" href="${p.lien}" target="_blank" rel="noopener">Voir le projet</a>` : ""}
+        ${p.note ? `<p class="note">${p.note}</p>` : ""}
+      `;
+      projGrid.appendChild(card);
+    });
+
+    const expList = document.getElementById("experiences-list");
+    d.experiences.forEach(e => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <h3>${e.poste} — <span class="light">${e.structure}</span></h3>
+        <p class="meta">${e.periode} · ${e.lieu}</p>
+        <ul>${e.missions.map(m => `<li>${m}</li>`).join("")}</ul>
+      `;
+      expList.appendChild(div);
+    });
+
+    const formList = document.getElementById("formation-list");
+    d.formation.forEach(f => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <h3>${f.diplome}</h3>
+        <p class="meta">${f.etablissement} · ${f.periode}</p>
+        ${f.details ? `<p>${f.details}</p>` : ""}
+      `;
+      formList.appendChild(div);
+    });
+  </script>
+  <script src="cartes.js"></script>
+</body>
+</html>
