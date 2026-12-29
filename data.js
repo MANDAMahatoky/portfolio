@@ -2,7 +2,7 @@
 // const portfolioData = {
 //   nom: "MANDA Mahatoky",
 //   titre: "Étudiant en Mathématiques, Informatique et Statistiques Appliquées",
-//   accroche: "J’automatise les tâches répétitives et la paperasse — en particulier pour les associations — en combinant data science, développement et intelligence artificielle.",
+//   accroche: "J'aide les organisations à gagner du temps, à mieux communiquer en toute transparence et à prendre des décisions à fort impact",
 //   ville: "Antananarivo, Madagascar",
 //   email: "mandamahatoky@gmail.com",
 //   linkedin: "https://www.linkedin.com/in/manda-mahatoky-48baa5327",
@@ -87,7 +87,7 @@
 const portfolioData = {
   nom: "MANDA Mahatoky",
   titre: "Étudiant en Mathématiques, Informatique et Statistiques Appliquées",
-  accroche: "J’automatise les tâches répétitives et la paperasse — en particulier pour les associations — en combinant data science, développement et intelligence artificielle.",
+  accroche: "J'aide les organisations à gagner du temps, à mieux communiquer en toute transparence et à prendre des décisions à fort impact.",
   ville: "Antananarivo, Madagascar",
   email: "mandamahatoky@gmail.com",
   linkedin: "https://www.linkedin.com/in/manda-mahatoky-48baa5327",
